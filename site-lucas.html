@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moda Masculina - Camisas e Shorts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9999;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .login-form {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .security-notice {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .product-card, .dashboard-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .cart-item {
+            transition: background-color 0.2s;
+        }
+        
+        .cart-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .size-btn {
+            transition: all 0.2s;
+        }
+        
+        .size-btn:hover:not(.out-of-stock) {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .out-of-stock {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2563eb, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            animation: slideIn 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .stock-low {
+            color: #ef4444;
+            font-weight: 500;
+        }
+        
+        .stock-medium {
+            color: #f59e0b;
+            font-weight: 500;
+        }
+        
+        .stock-high {
+            color: #10b981;
+            font-weight: 500;
+        }
+        
+        .nav-tab {
+            transition: all 0.2s;
+        }
+        
+        .nav-tab.active {
+            border-bottom: 3px solid #3b82f6;
+            color: #3b82f6;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .category-camisa {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .category-short {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Login (inicialmente oculta) -->
+    <div id="login-section" class="login-container hidden">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-lock"></i> Acesso Restrito</h1>
+                <p>Painel Administrativo - Moda Masculina</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Digite sua senha">
+                </div>
+                <button id="login-btn" class="btn-login">Acessar Painel</button>
+                
+                <div class="security-notice">
+                    <p><i class="fas fa-shield-alt"></i> Área restrita aos administradores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo da Loja (inicialmente visível) -->
+    <div id="store-section">
+        <header class="bg-white shadow-lg sticky top-0 z-10">
+            <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-700">ModaMasculina</h1>
+                    <span class="ml-2 text-sm text-gray-500">Camisas & Shorts</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="toggle-admin" class="bg-gray-700 text-white px-4 py-2 rounded-full shadow flex items-center gap-2">
+                        <i class="fas fa-cog"></i>
+                        <span>Painel Admin</span>
+                    </button>
+                    <div class="relative">
+                        <input
+                            id="search-input"
+                            type="text"
+                            placeholder="Buscar produtos..."
+                            class="border rounded-full px-4 py-2 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                        <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                    </div>
+                    <button
+                        id="cart-btn"
+                        class="relative bg-blue-600 text-white px-4 py-2 rounded-full shadow flex items-center gap-2"
+                    >
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Carrinho</span>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row gap-6">
+                <aside class="w-full md:w-1/4 bg-white p-6 rounded-xl shadow">
+                    <h2 class="font-semibold text-lg mb-4 text-gray-800">Filtros</h2>
+                    
+                    <div class="mb-5">
+                        <h3 class="text-sm font-medium mb-2 text-gray-700">Categoria</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="category" value="all" checked class="mr-2 text-blue-600">
+                                <span>Todas</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="category" value="camisa" class="mr-2 text-blue-600">
+                                <span>Camisas</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="category" value="short" class="mr-2 text-blue-600">
+                                <span>Shorts</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h3 class="text-sm font-medium mb-2 text-gray-700">Ordenar por</h3>
+                        <select id="sort-select" class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="default">Padrão</option>
+                            <option value="price-asc">Preço: menor para maior</option>
+                            <option value="price-desc">Preço: maior para menor</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-blue-50 p-3 rounded-lg">
+                        <p class="text-sm text-blue-800">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            <span id="products-count">0</span> produtos encontrados
+                        </p>
+                    </div>
+                </aside>
+
+                <div class="w-full md:w-3/4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="products-grid">
+                        <!-- Produtos serão inseridos aqui via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <section class="mt-12 bg-white p-6 rounded-xl shadow">
+                <h2 class="text-xl font-semibold mb-6 text-gray-800 flex items-center gap-2">
+                    <i class="fas fa-shopping-cart text-blue-600"></i>
+                    Seu Carrinho
+                </h2>
+                
+                <div id="cart-content">
+                    <div class="text-center py-10 text-gray-500" id="empty-cart">
+                        <i class="fas fa-shopping-cart text-4xl mb-3 opacity-30"></i>
+                        <p>Seu carrinho está vazio.</p>
+                    </div>
+                    
+                    <div id="cart-items" class="hidden">
+                        <div class="border-b pb-4 mb-4">
+                            <div class="grid grid-cols-12 gap-2 text-sm text-gray-500 font-medium">
+                                <div class="col-span-6">Produto</div>
+                                <div class="col-span-2 text-center">Tamanho</div>
+                                <div class="col-span-2 text-center">Quantidade</div>
+                                <div class="col-span-2 text-right">Subtotal</div>
+                            </div>
+                        </div>
+                        
+                        <div id="cart-items-list" class="space-y-4">
+                            <!-- Itens do carrinho serão inseridos aqui -->
+                        </div>
+                        
+                        <div class="border-t pt-4 mt-6">
+                            <div class="flex justify-between items-center">
+                                <div class="text-lg font-semibold">Total</div>
+                                <div class="text-xl font-bold text-blue-700" id="cart-total">R$ 0,00</div>
+                            </div>
+                            
+                            <div class="flex justify-end mt-6">
+                                <button id="checkout-btn" class="btn-primary px-6 py-3 rounded-full font-medium">
+                                    Finalizar Compra
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-white border-t mt-12">
+            <div class="container mx-auto px-4 py-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="font-bold text-lg mb-4 text-blue-700">ModaMasculina</h3>
+                        <p class="text-gray-600 text-sm">As melhores camisas e shorts para o seu estilo.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Contato</h4>
+                        <p class="text-gray-600 text-sm">
+                            <i class="fas fa-whatsapp mr-2 text-green-500"></i>
+                            (11) 99999-9999
+                        </p>
+                        <p class="text-gray-600 text-sm mt-2">
+                            <i class="fas fa-envelope mr-2 text-blue-500"></i>
+                            contato@modamasculina.com
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Redes Sociais</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gray-600 hover:text-blue-600">
+                                <i class="fab fa-instagram text-lg"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-blue-600">
+                                <i class="fab fa-facebook text-lg"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-blue-600">
+                                <i class="fab fa-twitter text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t mt-8 pt-6 text-center text-sm text-gray-500">
+                    © 2023 ModaMasculina — Todos os direitos reservados
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO (inicialmente oculto) -->
+    <div id="admin-section" class="admin-section">
+        <header class="bg-white shadow-lg sticky top-0 z-10">
+            <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-700">ModaMasculina</h1>
+                    <span class="ml-2 text-sm text-gray-500">Painel Administrativo</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="user-display" class="text-gray-700"></span>
+                    <button id="logout-btn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                    <button id="toggle-store" class="bg-blue-600 text-white px-4 py-2 rounded-full shadow flex items-center gap-2">
+                        <i class="fas fa-store"></i>
+                        <span>Voltar para Loja</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8">
+            <div class="flex mb-6 border-b">
+                <button class="nav-tab px-4 py-3 font-medium active" data-tab="dashboard">
+                    <i class="fas fa-chart-pie mr-2"></i>Dashboard
+                </button>
+                <button class="nav-tab px-4 py-3 font-medium" data-tab="products">
+                    <i class="fas fa-tshirt mr-2"></i>Produtos
+                </button>
+                <button class="nav-tab px-4 py-3 font-medium" data-tab="categories">
+                    <i class="fas fa-tags mr-2"></i>Categorias
+                </button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="tab-dashboard" class="tab-content">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Visão Geral</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="dashboard-card bg-white p-6 rounded-xl shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">Total de Produtos</p>
+                                <p class="text-2xl font-bold" id="total-products">0</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-tshirt text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card bg-white p-6 rounded-xl shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">Categorias</p>
+                                <p class="text-2xl font-bold" id="total-categories">0</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-tags text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card bg-white p-6 rounded-xl shadow">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500">Itens com Baixo Estoque</p>
+                                <p class="text-2xl font-bold" id="low-stock-items">0</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-800">Produtos com Baixo Estoque</h3>
+                    <div class="space-y-4" id="low-stock-list">
+                        <!-- Itens com estoque baixo serão inseridos aqui -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="tab-products" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Gerenciamento de Produtos</h2>
+                    <button id="add-product-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full shadow flex items-center gap-2">
+                        <i class="fas fa-plus"></i>
+                        <span>Adicionar Produto</span>
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow overflow-hidden">
+                    <div class="p-4 border-b flex justify-between items-center">
+                        <div class="relative w-64">
+                            <input type="text" id="admin-search" placeholder="Buscar produtos..." class="border rounded-full px-4 py-2 text-sm w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                        </div>
+                        
+                        <select id="admin-category-filter" class="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Todas as categorias</option>
+                            <option value="camisa">Camisas</option>
+                            <option value="short">Shorts</option>
+                        </select>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="py-3 px-4 text-left text-sm font-medium text-gray-500">Produto</th>
+                                    <th class="py-3 px-4 text-left text-sm font-medium text-gray-500">Categoria</th>
+                                    <th class="py-3 px-4 text-left text-sm font-medium text-gray-500">Estoque</th>
+                                    <th class="py-3 px-4 text-left text-sm font-medium text-gray-500">Preço</th>
+                                    <th class="py-3 px-4 text-left text-sm font-medium text-gray-500">Status</th>
+                                    <th class="py-3 px-4 text-left text-sm font-medium text-gray-500">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y" id="admin-products-list">
+                                <!-- Produtos serão inseridos aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="tab-categories" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Gerenciamento de Categorias</h2>
+                    <button id="add-category-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full shadow flex items-center gap-2">
+                        <i class="fas fa-plus"></i>
+                        <span>Adicionar Categoria</span>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="categories-list">
+                    <!-- Categorias serão inseridas aqui -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Adicionar Produto -->
+    <div id="add-product-modal" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+        <div class="modal-overlay absolute inset-0"></div>
+        
+        <div class="modal-content bg-white rounded-xl w-full max-w-2xl mx-4 z-10 shadow-2xl">
+            <div class="p-6 border-b">
+                <h3 class="text-xl font-semibold text-gray-800">Adicionar Novo Produto</h3>
+            </div>
+            
+            <form id="product-form" class="p-6 space-y-4">
+                <input type="hidden" id="product-id">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-700">Nome do Produto *</label>
+                        <input type="text" id="product-name" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-700">Categoria *</label>
+                        <select id="product-category" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="camisa">Camisas</option>
+                            <option value="short">Shorts</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Descrição *</label>
+                    <textarea id="product-description" required rows="3" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-700">Preço (R$) *</label>
+                        <input type="number" id="product-price" step="0.01" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-700">Cor *</label>
+                        <input type="text" id="product-color" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-700">Status</label>
+                        <select id="product-status" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="active">Ativo</option>
+                            <option value="inactive">Inativo</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">URL da Imagem *</label>
+                    <input type="url" id="product-image" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-3 text-gray-700">Estoque por Tamanho</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs mb-1 text-gray-500">Tamanho P</label>
+                            <input type="number" id="stock-p" min="0" value="0" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs mb-1 text-gray-500">Tamanho M</label>
+                            <input type="number" id="stock-m" min="0" value="0" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs mb-1 text-gray-500">Tamanho G</label>
+                            <input type="number" id="stock-g" min="0" value="0" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs mb-1 text-gray-500">Tamanho GG</label>
+                            <input type="number" id="stock-gg" min="0" value="0" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3 pt-4 border-t">
+                    <button type="button" id="cancel-product" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg">Cancelar</button>
+                    <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg">
+                        Salvar Produto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Finalização de Compra -->
+    <div id="checkout-modal" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+        <div class="modal-overlay absolute inset-0" id="checkout-overlay"></div>
+        
+        <div class="modal-content bg-white rounded-xl w-full max-w-md mx-4 z-10 shadow-2xl">
+            <div class="p-6 border-b">
+                <h3 class="text-xl font-semibold text-gray-800">Finalizar Compra</h3>
+            </div>
+            
+            <form id="checkout-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Nome completo *</label>
+                    <input type="text" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">E-mail *</label>
+                    <input type="email" required class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Endereço de entrega *</label>
+                    <textarea required rows="2" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Forma de pagamento *</label>
+                    <select class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="pix">PIX</option>
+                        <option value="card">Cartão de Crédito</option>
+                        <option value="boleto">Boleto Bancário</option>
+                    </select>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg mt-4">
+                    <div class="flex justify-between font-semibold text-lg">
+                        <span>Total:</span>
+                        <span id="modal-total">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3 pt-4">
+                    <button type="button" id="cancel-checkout" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg">Cancelar</button>
+                    <button type="submit" class="flex-1 btn-primary text-white py-2 rounded-lg">
+                        Confirmar Pedido
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURAÇÕES =====
+        const WHATSAPP_NUMBER = "5511999999999"; // Substitua pelo seu número
+
+        // ===== SISTEMA DE AUTENTICAÇÃO =====
+        // Função simples de criptografia (apenas para demonstração)
+        function simpleEncrypt(text) {
+            return btoa(text).split('').reverse().join('');
+        }
+
+        function simpleDecrypt(encrypted) {
+            return atob(encrypted.split('').reverse().join(''));
+        }
+
+        // Verificar se é a primeira execução e criar credenciais padrão
+        function setupInitialCredentials() {
+            if (!localStorage.getItem('admin_credentials')) {
+                // Credenciais padrão (usuário: admin, senha: admin123)
+                const defaultCredentials = {
+                    username: simpleEncrypt('admin'),
+                    password: simpleEncrypt('admin123')
+                };
+                localStorage.setItem('admin_credentials', JSON.stringify(defaultCredentials));
+            }
+        }
+
+        // Verificar autenticação
+        function checkAuth() {
+            return localStorage.getItem('user_authenticated') === 'true';
+        }
+
+        // Fazer login
+        function login(username, password) {
+            const storedCredentials = JSON.parse(localStorage.getItem('admin_credentials'));
+            
+            if (storedCredentials && 
+                simpleEncrypt(username) === storedCredentials.username && 
+                simpleEncrypt(password) === storedCredentials.password) {
+                
+                // Definir como autenticado
+                localStorage.setItem('user_authenticated', 'true');
+                localStorage.setItem('current_user', simpleEncrypt(username));
+                
+                // Mostrar conteúdo administrativo
+                showAdminView();
+                document.getElementById('user-display').textContent = `Olá, ${username}`;
+                
+                return true;
+            }
+            
+            return false;
+        }
+
+        // Fazer logout
+        function logout() {
+            localStorage.removeItem('user_authenticated');
+            localStorage.removeItem('current_user');
+            
+            // Esconder conteúdo administrativo e mostrar loja
+            document.getElementById('admin-section').style.display = 'none';
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('store-section').style.display = 'block';
+            
+            // Limpar campos de login
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Alterar senha
+        function changePassword(newPassword) {
+            const storedCredentials = JSON.parse(localStorage.getItem('admin_credentials'));
+            storedCredentials.password = simpleEncrypt(newPassword);
+            localStorage.setItem('admin_credentials', JSON.stringify(storedCredentials));
+        }
+
+        // ===== ESTADO DA APLICAÇÃO =====
+        let cart = [];
+        let filteredProducts = [];
+        let products = [];
+        let categories = ['camisa', 'short'];
+        let currentView = 'store'; // 'store' ou 'admin'
+        let adminCurrentTab = 'dashboard';
+
+        // ===== ELEMENTOS DO DOM =====
+        // Seleção de elementos
+        const elements = {
+            // Seções principais
+            loginSection: document.getElementById('login-section'),
+            storeSection: document.getElementById('store-section'),
+            adminSection: document.getElementById('admin-section'),
+            
+            // Login
+            username: document.getElementById('username'),
+            password: document.getElementById('password'),
+            loginBtn: document.getElementById('login-btn'),
+            logoutBtn: document.getElementById('logout-btn'),
+            userDisplay: document.getElementById('user-display'),
+            
+            // Navegação
+            toggleAdminBtn: document.getElementById('toggle-admin'),
+            toggleStoreBtn: document.getElementById('toggle-store'),
+            
+            // Loja
+            productsGrid: document.getElementById('products-grid'),
+            cartCount: document.getElementById('cart-count'),
+            cartItems: document.getElementById('cart-items'),
+            emptyCart: document.getElementById('empty-cart'),
+            cartItemsList: document.getElementById('cart-items-list'),
+            cartTotal: document.getElementById('cart-total'),
+            productsCount: document.getElementById('products-count'),
+            searchInput: document.getElementById('search-input'),
+            categoryFilters: document.querySelectorAll('input[name="category"]'),
+            sortSelect: document.getElementById('sort-select'),
+            cartBtn: document.getElementById('cart-btn'),
+            checkoutBtn: document.getElementById('checkout-btn'),
+            checkoutModal: document.getElementById('checkout-modal'),
+            checkoutOverlay: document.getElementById('checkout-overlay'),
+            cancelCheckout: document.getElementById('cancel-checkout'),
+            checkoutForm: document.getElementById('checkout-form'),
+            modalTotal: document.getElementById('modal-total'),
+            
+            // Admin
+            adminTabs: document.querySelectorAll('.nav-tab'),
+            tabContents: document.querySelectorAll('.tab-content'),
+            totalProducts: document.getElementById('total-products'),
+            totalCategories: document.getElementById('total-categories'),
+            lowStockItems: document.getElementById('low-stock-items'),
+            lowStockList: document.getElementById('low-stock-list'),
+            addProductBtn: document.getElementById('add-product-btn'),
+            adminProductsList: document.getElementById('admin-products-list'),
+            adminSearch: document.getElementById('admin-search'),
+            adminCategoryFilter: document.getElementById('admin-category-filter'),
+            addCategoryBtn: document.getElementById('add-category-btn'),
+            categoriesList: document.getElementById('categories-list'),
+            
+            // Modais
+            addProductModal: document.getElementById('add-product-modal'),
+            productForm: document.getElementById('product-form'),
+            productId: document.getElementById('product-id'),
+            productName: document.getElementById('product-name'),
+            productCategory: document.getElementById('product-category'),
+            productDescription: document.getElementById('product-description'),
+            productPrice: document.getElementById('product-price'),
+            productColor: document.getElementById('product-color'),
+            productStatus: document.getElementById('product-status'),
+            productImage: document.getElementById('product-image'),
+            stockP: document.getElementById('stock-p'),
+            stockM: document.getElementById('stock-m'),
+            stockG: document.getElementById('stock-g'),
+            stockGG: document.getElementById('stock-gg'),
+            cancelProduct: document.getElementById('cancel-product')
+        };
+
+        // ===== GERENCIAMENTO OF DADOS =====
+        function loadData() {
+            // Carrega produtos do localStorage ou usa os padrão
+            const savedProducts = localStorage.getItem('store-products');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+            } else {
+                // Dados iniciais padrão
+                products = [
+                    {
+                        id: 1,
+                        title: "Camiseta Básica Algodão",
+                        category: "camisa",
+                        price: 59.9,
+                        sizes: [
+                            { name: "P", stock: 5 },
+                            { name: "M", stock: 8 },
+                            { name: "G", stock: 3 },
+                            { name: "GG", stock: 2 }
+                        ],
+                        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                        color: "Branco",
+                        description: "Camiseta 100% algodão, caimento regular. Conforto para o dia a dia.",
+                        status: "active"
+                    },
+                    {
+                        id: 2,
+                        title: "Camiseta Polo Slim",
+                        category: "camisa",
+                        price: 89.9,
+                        sizes: [
+                            { name: "P", stock: 0 },
+                            { name: "M", stock: 4 },
+                            { name: "G", stock: 6 }
+                        ],
+                        image: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                        color: "Preto",
+                        description: "Polo slim com botões discretos and tecido com elasticidade.",
+                        status: "active"
+                    },
+                    {
+                        id: 3,
+                        title: "Shorts Esportivo",
+                        category: "short",
+                        price: 79.5,
+                        sizes: [
+                            { name: "M", stock: 7 },
+                            { name: "G", stock: 2 },
+                            { name: "GG", stock: 0 }
+                        ],
+                        image: "https://images.unsplash.com/photo-1542272454315-4c4b2b9e3c1b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                        color: "Azul Marinho",
+                        description: "Short leve, ideal para treino e uso casual.",
+                        status: "active"
+                    },
+                    {
+                        id: 4,
+                        title: "Shorts Casual Sarja",
+                        category: "short",
+                        price: 99.0,
+                        sizes: [
+                            { name: "P", stock: 3 },
+                            { name: "M", stock: 5 },
+                            { name: "G", stock: 4 },
+                            { name: "GG", stock: 6 }
+                        ],
+                        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                        color: "Caqui",
+                        description: "Shorts em sarja com corte reto — versátil e resistente.",
+                        status: "active"
+                    }
+                ];
+                saveProducts();
+            }
+            
+            filteredProducts = [...products.filter(p => p.status === 'active')];
+        }
+
+        function saveProducts() {
+            localStorage.setItem('store-products', JSON.stringify(products));
+        }
+
+        function getNextProductId() {
+            return products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+        }
+
+        // ===== FUNÇÕES DE VISUALIZAÇÃO =====
+        function showStoreView() {
+            elements.loginSection.classList.add('hidden');
+            elements.adminSection.style.display = 'none';
+            elements.storeSection.style.display = 'block';
+            currentView = 'store';
+            
+            // Atualizar loja
+            filterProducts();
+        }
+
+        function showAdminView() {
+            elements.loginSection.classList.add('hidden');
+            elements.storeSection.style.display = 'none';
+            elements.adminSection.style.display = 'block';
+            currentView = 'admin';
+            
+            // Atualizar dados do admin
+            updateAdminDashboard();
+            renderAdminProducts();
+        }
+
+        function showLoginView() {
+            elements.storeSection.style.display = 'none';
+            elements.adminSection.style.display = 'none';
+            elements.loginSection.classList.remove('hidden');
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        function init() {
+            setupInitialCredentials();
+            loadData();
+            setupEventListeners();
+            
+            // Inicialmente mostrar a loja (sem necessidade de login)
+            showStoreView();
+            
+            updateCartUI();
+            renderCategories();
+        }
+
+        // ===== CONFIGURAÇÃO DE EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Sistema de autenticação
+            elements.loginBtn.addEventListener('click', handleLogin);
+            elements.logoutBtn.addEventListener('click', handleLogout);
+            elements.password.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+            
+            // Navegação
+            elements.toggleAdminBtn.addEventListener('click', toggleAdminView);
+            elements.toggleStoreBtn.addEventListener('click', showStoreView);
+            
+            // Event listeners da loja
+            elements.searchInput.addEventListener('input', filterProducts);
+            elements.categoryFilters.forEach(filter => {
+                filter.addEventListener('change', filterProducts);
+            });
+            elements.sortSelect.addEventListener('change', filterProducts);
+            elements.cartBtn.addEventListener('click', scrollToCart);
+            elements.checkoutBtn.addEventListener('click', openCheckoutModal);
+            elements.checkoutOverlay.addEventListener('click', closeCheckoutModal);
+            elements.cancelCheckout.addEventListener('click', closeCheckoutModal);
+            elements.checkoutForm.addEventListener('submit', handleCheckout);
+            
+            // Event listeners do admin
+            elements.adminTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchAdminTab(tab.dataset.tab));
+            });
+            elements.addProductBtn.addEventListener('click', openAddProductModal);
+            elements.cancelProduct.addEventListener('click', closeAddProductModal);
+            elements.productForm.addEventListener('submit', handleProductSubmit);
+            elements.adminSearch.addEventListener('input', filterAdminProducts);
+            elements.adminCategoryFilter.addEventListener('change', filterAdminProducts);
+        }
+
+        // ===== HANDLERS DE AUTENTICAÇÃO =====
+        function handleLogin() {
+            const username = elements.username.value;
+            const password = elements.password.value;
+            
+            if (!username || !password) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+            
+            if (login(username, password)) {
+                alert('Login realizado com sucesso!');
+                showAdminView();
+            } else {
+                alert('Usuário ou senha incorretos.');
+            }
+        }
+
+        function handleLogout() {
+            logout();
+            alert('Você saiu do sistema.');
+        }
+
+        // ===== FUNÇÕES DA LOJA =====
+        function renderStore() {
+            renderProducts();
+            elements.productsCount.textContent = filteredProducts.length;
+        }
+
+        function renderProducts() {
+            elements.productsGrid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                elements.productsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-10 text-gray-500">
+                        <i class="fas fa-search text-4xl mb-3 opacity-30"></i>
+                        <p>Nenhum produto encontrado.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const productEl = document.createElement('div');
+                productEl.className = 'product-card bg-white rounded-xl overflow-hidden shadow';
+                
+                productEl.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.title}" class="h-56 w-full object-cover">
+                        <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs px-2 py-1 rounded-full">${product.category === 'camisa' ? 'Camisa' : 'Short'}</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg mb-1 text-gray-800">${product.title}</h3>
+                        <p class="text-sm text-gray-600 mb-3">${product.color}</p>
+                        <p class="text-sm text-gray-500 mb-4">${product.description}</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-xl font-bold text-blue-700">R$ ${product.price.toFixed(2).replace('.', ',')}</div>
+                            <div class="text-xs text-gray-500">
+                                <i class="fas fa-store mr-1"></i>
+                                Em estoque
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-sm font-medium mb-2 text-gray-700">Tamanhos:</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.sizes.map(size => `
+                                    <button 
+                                        class="size-btn ${size.stock === 0 ? 'out-of-stock' : ''} border rounded-md px-3 py-1 text-sm"
+                                        data-product-id="${product.id}"
+                                        data-size="${size.name}"
+                                        ${size.stock === 0 ? 'disabled' : ''}
+                                    >
+                                        ${size.name} ${size.stock === 0 ? '(Esgotado)' : ''}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                elements.productsGrid.appendChild(productEl);
+            });
+            
+            // Adicionar event listeners aos botões de tamanho
+            document.querySelectorAll('.size-btn:not(.out-of-stock)').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.dataset.productId);
+                    const size = e.target.dataset.size;
+                    addToCart(productId, size);
+                });
+            });
+        }
+
+        function filterProducts() {
+            const searchTerm = elements.searchInput.value.toLowerCase();
+            const selectedCategory = document.querySelector('input[name="category"]:checked').value;
+            const sortBy = elements.sortSelect.value;
+            
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.title.toLowerCase().includes(searchTerm) || 
+                                    product.description.toLowerCase().includes(searchTerm) ||
+                                    product.color.toLowerCase().includes(searchTerm);
+                
+                const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+                const isActive = product.status === 'active';
+                
+                return matchesSearch && matchesCategory && isActive;
+            });
+            
+            // Ordenar produtos
+            if (sortBy === 'price-asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+            
+            elements.productsCount.textContent = filteredProducts.length;
+            renderProducts();
+        }
+
+        function addToCart(productId, size) {
+            const product = products.find(p => p.id === productId);
+            const sizeInfo = product.sizes.find(s => s.name === size);
+            
+            if (!product || !sizeInfo || sizeInfo.stock === 0) return;
+            
+            // Verificar se o item já está no carrinho
+            const existingItem = cart.find(item => item.id === productId && item.size === size);
+            
+            if (existingItem) {
+                // Verificar se há estoque suficiente
+                if (existingItem.quantity < sizeInfo.stock) {
+                    existingItem.quantity += 1;
+                } else {
+                    alert(`Não há mais estoque disponível para o tamanho ${size} deste produto.`);
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: productId,
+                    title: product.title,
+                    price: product.price,
+                    size: size,
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+            
+            updateCartUI();
+            
+            // Feedback visual
+            const addedItem = document.querySelector(`.size-btn[data-product-id="${productId}"][data-size="${size}"]`);
+            addedItem.classList.add('bg-blue-600', 'text-white');
+            setTimeout(() => {
+                addedItem.classList.remove('bg-blue-600', 'text-white');
+            }, 500);
+        }
+
+        function updateCartUI() {
+            // Atualizar contador
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            elements.cartCount.textContent = totalItems;
+            
+            // Mostrar/ocultar carrinho vazio
+            if (cart.length === 0) {
+                elements.emptyCart.classList.remove('hidden');
+                elements.cartItems.classList.add('hidden');
+            } else {
+                elements.emptyCart.classList.add('hidden');
+                elements.cartItems.classList.remove('hidden');
+                
+                // Atualizar itens do carrinho
+                elements.cartItemsList.innerHTML = '';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItemEl = document.createElement('div');
+                    cartItemEl.className = 'cart-item grid grid-cols-12 gap-2 items-center';
+                    
+                    cartItemEl.innerHTML = `
+                        <div class="col-span-6 flex items-center">
+                            <img src="${item.image}" alt="${item.title}" class="w-12 h-12 object-cover rounded-md mr-3">
+                            <div>
+                                <div class="font-medium">${item.title}</div>
+                                <div class="text-sm text-gray-500">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 text-center">
+                            <span class="bg-gray-100 px-2 py-1 rounded-md text-sm">${item.size}</span>
+                        </div>
+                        
+                        <div class="col-span-2 flex items-center justify-center">
+                            <button class="decrease-quantity w-6 h-6 rounded-full border text-sm" data-id="${item.id}" data-size="${item.size}">-</button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button class="increase-quantity w-6 h-6 rounded-full border text-sm" data-id="${item.id}" data-size="${item.size}">+</button>
+                        </div>
+                        
+                        <div class="col-span-2 text-right font-medium">
+                            R$ ${itemTotal.toFixed(2).replace('.', ',')}
+                        </div>
+                    `;
+                    
+                    elements.cartItemsList.appendChild(cartItemEl);
+                });
+                
+                // Atualizar total
+                elements.cartTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+                elements.modalTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+                
+                // Adicionar event listeners aos botões de quantidade
+                document.querySelectorAll('.increase-quantity').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(e.target.dataset.id);
+                        const size = e.target.dataset.size;
+                        increaseQuantity(id, size);
+                    });
+                });
+                
+                document.querySelectorAll('.decrease-quantity').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(e.target.dataset.id);
+                        const size = e.target.dataset.size;
+                        decreaseQuantity(id, size);
+                    });
+                });
+            }
+        }
+
+        function increaseQuantity(productId, size) {
+            const item = cart.find(item => item.id === productId && item.size === size);
+            if (!item) return;
+            
+            const product = products.find(p => p.id === productId);
+            const sizeInfo = product.sizes.find(s => s.name === size);
+            
+            if (item.quantity < sizeInfo.stock) {
+                item.quantity += 1;
+                updateCartUI();
+            } else {
+                alert(`Não há mais estoque disponível para o tamanho ${size} deste produto.`);
+            }
+        }
+
+        function decreaseQuantity(productId, size) {
+            const item = cart.find(item => item.id === productId && item.size === size);
+            if (!item) return;
+            
+            if (item.quantity > 1) {
+                item.quantity -= 1;
+            } else {
+                // Remover item do carrinho se a quantidade for 1
+                cart = cart.filter(i => !(i.id === productId && i.size === size));
+            }
+            
+            updateCartUI();
+        }
+
+        function scrollToCart() {
+            document.getElementById('cart-content').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            elements.checkoutModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckoutModal() {
+            elements.checkoutModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(elements.checkoutForm);
+            const name = document.querySelector('#checkout-form input[type="text"]').value;
+            const email = document.querySelector('#checkout-form input[type="email"]').value;
+            const address = document.querySelector('#checkout-form textarea').value;
+            const paymentMethod = document.querySelector('#checkout-form select').value;
+            
+            if (!name || !email || !address) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Criar mensagem para WhatsApp
+            let message = `Olá, gostaria de finalizar meu pedido:%0A%0A`;
+            
+            cart.forEach(item => {
+                message += `• ${item.title} (Tamanho: ${item.size}) - Quantidade: ${item.quantity} - R$ ${(item.price * item.quantity).toFixed(2)}%0A`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `%0ATotal: R$ ${total.toFixed(2)}%0A%0A`;
+            message += `Dados para entrega:%0A`;
+            message += `Nome: ${name}%0A`;
+            message += `E-mail: ${email}%0A`;
+            message += `Endereço: ${address}%0A`;
+            message += `Forma de pagamento: ${getPaymentMethodName(paymentMethod)}`;
+            
+            // Abrir WhatsApp
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+            
+            // Atualizar estoque
+            updateStockAfterPurchase();
+            
+            // Limpar carrinho e fechar modal
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            elements.checkoutForm.reset();
+            
+            alert('Pedido enviado com sucesso! Em breve entraremos em contato pelo WhatsApp.');
+        }
+
+        function updateStockAfterPurchase() {
+            cart.forEach(cartItem => {
+                const product = products.find(p => p.id === cartItem.id);
+                if (product) {
+                    const size = product.sizes.find(s => s.name === cartItem.size);
+                    if (size) {
+                        size.stock -= cartItem.quantity;
+                        if (size.stock < 0) size.stock = 0;
+                    }
+                }
+            });
+            
+            saveProducts();
+            renderStore();
+            renderAdminProducts();
+            updateAdminDashboard();
+        }
+
+        function getPaymentMethodName(method) {
+            switch(method) {
+                case 'pix': return 'PIX';
+                case 'card': return 'Cartão de Crédito';
+                case 'boleto': return 'Boleto Bancário';
+                default: return method;
+            }
+        }
+
+        // ===== FUNÇÕES DO PAINEL ADMINISTRATIVO =====
+        function toggleAdminView() {
+            // Verificar se já está autenticado
+            if (checkAuth()) {
+                // Se já estiver autenticado, mostrar o painel admin
+                showAdminView();
+            } else {
+                // Se não estiver autenticado, mostrar a tela de login
+                showLoginView();
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            // Atualizar abas de navegação
+            elements.adminTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.nav-tab[data-tab="${tabName}"]`).classList.add('active');
+            
+            // Atualizar conteúdo
+            elements.tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            
+            adminCurrentTab = tabName;
+        }
+
+        function updateAdminDashboard() {
+            // Atualizar estatísticas
+            elements.totalProducts.textContent = products.length;
+            elements.totalCategories.textContent = categories.length;
+            
+            // Calcular itens com estoque baixo
+            const lowStockCount = products.reduce((count, product) => {
+                const lowSizes = product.sizes.filter(size => size.stock > 0 && size.stock <= 3);
+                return count + lowSizes.length;
+            }, 0);
+            
+            elements.lowStockItems.textContent = lowStockCount;
+            
+            // Listar produtos com estoque baixo
+            elements.lowStockList.innerHTML = '';
+            
+            products.forEach(product => {
+                product.sizes.forEach(size => {
+                    if (size.stock > 0 && size.stock <= 3) {
+                        const stockItem = document.createElement('div');
+                        stockItem.className = 'flex items-center justify-between p-3 bg-red-50 rounded-lg';
+                        stockItem.innerHTML = `
+                            <div>
+                                <p class="font-medium">${product.title} - ${size.name}</p>
+                                <p class="text-sm text-gray-500">Estoque: <span class="stock-low">${size.stock} unidades</span></p>
+                            </div>
+                            <button class="text-blue-600 hover:text-blue-800 edit-product" data-id="${product.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        `;
+                        elements.lowStockList.appendChild(stockItem);
+                    }
+                });
+            });
+            
+            // Adicionar event listeners aos botões de edição
+            document.querySelectorAll('.edit-product').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    editProduct(productId);
+                });
+            });
+        }
+
+        function renderAdminProducts() {
+            elements.adminProductsList.innerHTML = '';
+            
+            if (products.length === 0) {
+                elements.adminProductsList.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-4 px-4 text-center text-gray-500">
+                            Nenhum produto cadastrado.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            products.forEach(product => {
+                const totalStock = product.sizes.reduce((sum, size) => sum + size.stock, 0);
+                const statusClass = product.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800';
+                const statusText = product.status === 'active' ? 'Ativo' : 'Inativo';
+                
+                const productRow = document.createElement('tr');
+                productRow.innerHTML = `
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <img src="${product.image}" alt="${product.title}" class="w-12 h-12 object-cover rounded-md mr-3">
+                            <div>
+                                <p class="font-medium">${product.title}</p>
+                                <p class="text-sm text-gray-500">${product.color}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="category-badge category-${product.category}">${product.category === 'camisa' ? 'Camisa' : 'Short'}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div>
+                            <p class="font-medium">${totalStock} unidades</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                                <div class="${totalStock > 10 ? 'bg-green-600' : totalStock > 3 ? 'bg-yellow-400' : 'bg-red-600'} h-2 rounded-full" style="width: ${Math.min(100, (totalStock / 20) * 100)}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="font-medium">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="${statusClass} text-xs px-2 py-1 rounded-full">${statusText}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex gap-2">
+                            <button class="text-blue-600 hover:text-blue-800 edit-product" data-id="${product.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-red-600 hover:text-red-800 delete-product" data-id="${product.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                elements.adminProductsList.appendChild(productRow);
+            });
+            
+            // Adicionar event listeners aos botões
+            document.querySelectorAll('.edit-product').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    editProduct(productId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-product').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    deleteProduct(productId);
+                });
+            });
+        }
+
+        function filterAdminProducts() {
+            const searchTerm = elements.adminSearch.value.toLowerCase();
+            const selectedCategory = elements.adminCategoryFilter.value;
+            
+            const filteredAdminProducts = products.filter(product => {
+                const matchesSearch = product.title.toLowerCase().includes(searchTerm) || 
+                                    product.description.toLowerCase().includes(searchTerm) ||
+                                    product.color.toLowerCase().includes(searchTerm);
+                
+                const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            // Atualizar a lista de produtos no admin
+            elements.adminProductsList.innerHTML = '';
+            
+            if (filteredAdminProducts.length === 0) {
+                elements.adminProductsList.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-4 px-4 text-center text-gray-500">
+                            Nenhum produto encontrado.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            filteredAdminProducts.forEach(product => {
+                const totalStock = product.sizes.reduce((sum, size) => sum + size.stock, 0);
+                const statusClass = product.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800';
+                const statusText = product.status === 'active' ? 'Ativo' : 'Inativo';
+                
+                const productRow = document.createElement('tr');
+                productRow.innerHTML = `
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <img src="${product.image}" alt="${product.title}" class="w-12 h-12 object-cover rounded-md mr-3">
+                            <div>
+                                <p class="font-medium">${product.title}</p>
+                                <p class="text-sm text-gray-500">${product.color}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="category-badge category-${product.category}">${product.category === 'camisa' ? 'Camisa' : 'Short'}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div>
+                            <p class="font-medium">${totalStock} unidades</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                                <div class="${totalStock > 10 ? 'bg-green-600' : totalStock > 3 ? 'bg-yellow-400' : 'bg-red-600'} h-2 rounded-full" style="width: ${Math.min(100, (totalStock / 20) * 100)}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="font-medium">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="${statusClass} text-xs px-2 py-1 rounded-full">${statusText}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex gap-2">
+                            <button class="text-blue-600 hover:text-blue-800 edit-product" data-id="${product.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-red-600 hover:text-red-800 delete-product" data-id="${product.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                elements.adminProductsList.appendChild(productRow);
+            });
+            
+            // Adicionar event listeners aos botões
+            document.querySelectorAll('.edit-product').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    editProduct(productId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-product').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    deleteProduct(productId);
+                });
+            });
+        }
+
+        function renderCategories() {
+            elements.categoriesList.innerHTML = '';
+            
+            categories.forEach(category => {
+                const categoryCount = products.filter(p => p.category === category).length;
+                
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'bg-white p-6 rounded-xl shadow';
+                categoryCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-lg">${category === 'camisa' ? 'Camisas' : 'Shorts'}</h3>
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">${categoryCount} produtos</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">${category === 'camisa' ? 'Camisetas, Polos, Camisas sociais' : 'Shorts esportivos, casuais, de praia'}</p>
+                `;
+                
+                elements.categoriesList.appendChild(categoryCard);
+            });
+        }
+
+        function openAddProductModal() {
+            elements.productForm.reset();
+            elements.productId.value = '';
+            elements.addProductModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddProductModal() {
+            elements.addProductModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Preencher o formulário com os dados do produto
+            elements.productId.value = product.id;
+            elements.productName.value = product.title;
+            elements.productCategory.value = product.category;
+            elements.productDescription.value = product.description;
+            elements.productPrice.value = product.price;
+            elements.productColor.value = product.color;
+            elements.productStatus.value = product.status;
+            elements.productImage.value = product.image;
+            
+            // Preencher estoque por tamanho
+            elements.stockP.value = product.sizes.find(s => s.name === 'P')?.stock || 0;
+            elements.stockM.value = product.sizes.find(s => s.name === 'M')?.stock || 0;
+            elements.stockG.value = product.sizes.find(s => s.name === 'G')?.stock || 0;
+            elements.stockGG.value = product.sizes.find(s => s.name === 'GG')?.stock || 0;
+            
+            // Abrir o modal
+            elements.addProductModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function handleProductSubmit(e) {
+            e.preventDefault();
+            
+            const productId = elements.productId.value;
+            const isEdit = !!productId;
+            
+            const productData = {
+                title: elements.productName.value,
+                category: elements.productCategory.value,
+                description: elements.productDescription.value,
+                price: parseFloat(elements.productPrice.value),
+                color: elements.productColor.value,
+                status: elements.productStatus.value,
+                image: elements.productImage.value,
+                sizes: [
+                    { name: 'P', stock: parseInt(elements.stockP.value) || 0 },
+                    { name: 'M', stock: parseInt(elements.stockM.value) || 0 },
+                    { name: 'G', stock: parseInt(elements.stockG.value) || 0 },
+                    { name: 'GG', stock: parseInt(elements.stockGG.value) || 0 }
+                ]
+            };
+            
+            if (isEdit) {
+                // Editar produto existente
+                productData.id = parseInt(productId);
+                const index = products.findIndex(p => p.id === productData.id);
+                if (index !== -1) {
+                    products[index] = productData;
+                }
+            } else {
+                // Adicionar novo produto
+                productData.id = getNextProductId();
+                products.push(productData);
+            }
+            
+            // Salvar e atualizar
+            saveProducts();
+            renderStore();
+            renderAdminProducts();
+            updateAdminDashboard();
+            closeAddProductModal();
+            
+            alert(`Produto ${isEdit ? 'atualizado' : 'adicionado'} com sucesso!`);
+        }
+
+        function deleteProduct(productId) {
+            if (!confirm('Tem certeza que deseja excluir este produto?')) return;
+            
+            const index = products.findIndex(p => p.id === productId);
+            if (index !== -1) {
+                products.splice(index, 1);
+                saveProducts();
+                renderStore();
+                renderAdminProducts();
+                updateAdminDashboard();
+                
+                alert('Produto excluído com sucesso!');
+            }
+        }
+
+        // ===== INICIALIZAR APLICAÇÃO =====
+        init();
+    </script>
+</body>
+</html>
